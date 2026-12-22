@@ -169,7 +169,7 @@ function setupCheckout(ids,subtotal){
    '', 'Order type: '+method.value,'Subtotal: '+money(subtotal),
    ...(delivery()?['Delivery fee: '+money(50)]:[]),'Total: '+total(),
    '', 'Name: '+customer.value.trim(),'Phone: '+number,
-   ...(delivery()?['Address: '+address.value.trim()]:[]),website].join('\n')
+   ...(delivery()?['Address: '+address.value.trim()]:[]),'','Order source: Crunch N Cheese website'].join('\n')
   window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer')
  }
 }
