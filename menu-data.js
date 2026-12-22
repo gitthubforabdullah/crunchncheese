@@ -1,7 +1,7 @@
 window.restaurantMenu = [
   [
     "Double Crunch",
-    799,
+    1000,
     "Burgers",
     "Double crispy chicken, cheddar and house sauce.",
     0,
