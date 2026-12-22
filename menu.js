@@ -11,6 +11,9 @@ const variants=items.map((row,i)=>{
  })
 })
 function sizePicker(container,i,priceLabel,buy){
+ let selected=i
+ buy.onclick=()=>purchase(selected,true)
+ container.querySelector('.basket').onclick=()=>purchase(selected,false)
  if(!pizza(items[i]))return
  const select=document.createElement('select')
  select.className='pizza-size'
@@ -20,8 +23,7 @@ function sizePicker(container,i,priceLabel,buy){
   option.textContent=sizes[j]+' — '+money(lines[id][1])
   select.append(option)
  })
- select.onchange=()=>{priceLabel.textContent=money(lines[variants[i][select.selectedIndex]][1])}
- buy.onclick=()=>add(variants[i][select.selectedIndex])
+ select.onchange=()=>{selected=variants[i][select.selectedIndex];priceLabel.textContent=money(lines[selected][1])}
  container.before(select)
 }
 const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -84,15 +86,26 @@ function menu(category='All'){
   const [name,price,type,description,pic]=items[i]
   if(category!=='All'&&category!==type)continue
   const article=document.createElement('article')
-  article.innerHTML='<div class="photo"></div><div class="details"><h3></h3><p></p><div class="row"><strong></strong><button>Buy Now</button></div></div>'
+  article.innerHTML='<div class="photo"></div><div class="details"><h3></h3><p></p><div class="row"><strong></strong></div><div class="purchase"><button>Buy Now</button><button class="basket">Add to Cart</button></div></div>'
   article.querySelector('h3').textContent=name
   article.querySelector('p').textContent=description
   article.querySelector('strong').textContent=money(price)
-  article.querySelector('button').onclick=()=>add(i)
-  sizePicker(article.querySelector('.row'),i,article.querySelector('strong'),article.querySelector('button'))
+
+  sizePicker(article.querySelector('.purchase'),i,article.querySelector('strong'),article.querySelector('button'))
   photo(article.firstChild,pic)
   grid.append(article)
  }
+}
+let noticeTimer
+function purchase(i,now){
+ cart[i]++
+ update()
+ if(now)return showCart(true)
+ const notice=byId('notice')
+ notice.textContent=lines[i][0]+' added ? View Cart'
+ notice.hidden=false
+ clearTimeout(noticeTimer)
+ noticeTimer=setTimeout(()=>notice.hidden=true,3000)
 }
 function add(i,change=1){
  cart[i]=Math.max(0,cart[i]+change)
@@ -101,19 +114,54 @@ function add(i,change=1){
 }
 function showCart(checkout=false){
  const ids=lines.map((_,i)=>i).filter(i=>cart[i])
- const total=money(ids.reduce((sum,i)=>sum+lines[i][1]*cart[i],0))
+ const subtotal=ids.reduce((sum,i)=>sum+lines[i][1]*cart[i],0)
+ checkout=checkout&&ids.length>0
+ byId('notice').hidden=true
+ byId('checkout').hidden=!checkout
  byId('heading').textContent=checkout?'Order on WhatsApp':'My Cart'
  const rows=ids.map(i=>{
  const [name,price]=lines[i]
  return `<div class="line row"><div><b>${escapeText(name)}</b><br>${money(price*cart[i])}</div>${checkout?'× '+cart[i]:`<div class="row qty"><button aria-label="Decrease ${escapeText(name)}" onclick="add(${i},-1)">−</button>${cart[i]}<button aria-label="Increase ${escapeText(name)}" onclick="add(${i})">+</button></div>`}</div>`
  }).join('')
- const message=['Hi Crunch N Cheese! I’d like to order:',...ids.map(i=>cart[i]+' × '+lines[i][0]+' — '+money(cart[i]*lines[i][1])),'Total: '+total,website].join('\n')
- byId('contents').innerHTML=ids.length?rows+`<h3 class="row line">Total <span>${total}</span></h3>`+
- (checkout?`<p>Send your order in WhatsApp to confirm availability and delivery.</p><a id="url"></a><a class="btn wide green" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${encodeURIComponent(message)}">Continue to WhatsApp ↗</a><button class="wide" onclick="showCart()">Edit Cart</button>`:
- '<button class="wide" onclick="showCart(true)">Order Now →</button><button class="wide" style="background:#fff5da" onclick="popup.close()">Keep browsing</button>'):
+
+ byId('contents').innerHTML=ids.length?rows+
+ '<div class="row line"><b>'+(checkout?'Subtotal':'Total')+'</b><strong>'+money(subtotal)+'</strong></div>'+
+ (checkout?'':'<button class="wide" onclick="showCart(true)">Order Now ?</button><button class="wide" style="background:#fff5da" onclick="popup.close()">Keep browsing</button>'):
  '<p>Your cart is empty.</p><a class="btn wide" href="#menu" onclick="popup.close()">Explore Menu</a>'
- if(checkout&&ids.length){byId('url').href=website;byId('url').textContent=website}
+ if(checkout)setupCheckout(ids,subtotal)
  if(!popup.open)popup.showModal()
+ popup.scrollTop=0
+}
+function setupCheckout(ids,subtotal){
+ const form=byId('checkout'),method=byId('method'),address=byId('address')
+ const customer=byId('customer'),mobile=byId('mobile')
+ byId('url').href=website
+ byId('url').textContent=website
+ const delivery=()=>method.value==='Delivery'
+ const total=()=>money(subtotal+(delivery()?50:0))
+ method.onchange=()=>{
+  byId('destination').hidden=byId('fee').hidden=!delivery()
+  address.required=delivery()
+  address.disabled=!delivery()
+  byId('grand').textContent=total()
+ }
+ method.onchange()
+ for(const field of [mobile,address,customer])field.oninput=()=>field.setCustomValidity('')
+ form.onsubmit=event=>{
+  event.preventDefault()
+  const number=mobile.value.trim()
+  const digits=number.replace(/[^0-9]/g,'')
+  mobile.setCustomValidity(/^[+]?[0-9 ()-]+$/.test(number)&&digits.length>=7&&digits.length<=15?'':'Enter a valid phone number.')
+  customer.setCustomValidity(customer.value.trim()?'':'Enter your name.')
+  address.setCustomValidity(delivery()&&!address.value.trim()?'Enter your delivery address.':'')
+  if(!form.reportValidity())return
+  const message=['Hi Crunch N Cheese! I?d like to order:',...ids.map(i=>cart[i]+' ? '+lines[i][0]+' ? '+money(cart[i]*lines[i][1])),
+   '', 'Order type: '+method.value,'Subtotal: '+money(subtotal),
+   ...(delivery()?['Delivery fee: '+money(50)]:[]),'Total: '+total(),
+   '', 'Name: '+customer.value.trim(),'Phone: '+number,
+   ...(delivery()?['Address: '+address.value.trim()]:[]),website].join('\n')
+  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer')
+ }
 }
 feature()
 menu()
