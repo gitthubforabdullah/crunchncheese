@@ -44,12 +44,12 @@ dialog::backdrop{background:#001433aa}dialog h2{font-size:36px}.close,.qty butto
 @media(max-width:370px){#grid{grid-template-columns:1fr}.actions{gap:14px}}
 article,.line,.copy{overflow-wrap:anywhere;min-width:0}.qty{flex-shrink:0}.details .row{flex-wrap:wrap}.copy p{max-height:9em;overflow:auto}</style></head>
 <body><header id="home">
-<nav><a href="#home"><img src="logo.png" alt="Crunch N Cheese"></a>
-<div class="links"><a href="#home">Home</a><a href="#menu">Our Menu</a><a href="#contact">Contact Us</a></div>
+<nav><a href="./" data-scroll="home"><img src="logo.png" alt="Crunch N Cheese"></a>
+<div class="links"><a href="./" data-scroll="home">Home</a><a href="./" data-scroll="menu">Our Menu</a><a href="./" data-scroll="contact">Contact Us</a></div>
 <button onclick="showCart()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h3l3 13h11l3-9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>My Cart <span id="count" aria-live="polite">0</span></button></nav>
 <section class="hero"><div class="copy"><h1>Double the<br><em>Crunch!</em></h1>
 <p>Two crispy chicken fillets, melted cheddar and our signature sauce in a toasted bun.</p>
-<div class="actions"><button>Buy Now →</button><button class="basket">Add to Cart</button><a href="#menu">Explore Menu</a></div></div>
+<div class="actions"><button>Buy Now →</button><button class="basket">Add to Cart</button><a href="./" data-scroll="menu">Explore Menu</a></div></div>
 <div class="photo feature" role="img" aria-label="Double Crunch burger"></div><strong class="price">Rs. 799</strong></section></header>
 <main id="menu"><div class="row"><h2>Our Menu</h2><div id="filters"></div></div><div id="grid"></div></main>
 <footer id="contact"><strong>Crunch N Cheese</strong><a href="https://wa.me/923064041346">WhatsApp &nbsp; +92 306 4041346</a></footer>
@@ -86,4 +86,33 @@ article,.line,.copy{overflow-wrap:anywhere;min-width:0}.qty{flex-shrink:0}.detai
 #checkout p{font-size:14px}dialog{max-height:92dvh;overscroll-behavior:contain}
 @media(max-width:680px){dialog{padding:18px}.purchase button{width:100%}.actions button{padding:12px 15px}}
 </style>
-<script src="menu-data.js"></script><script src="menu.js?v=7"></script></body></html>
+<script>
+function scrollToSection(id){
+ const target=document.getElementById(id)
+ if(target)target.scrollIntoView({block:'start'})
+}
+document.addEventListener('click',event=>{
+ const link=event.target.closest('[data-scroll]')
+ if(!link)return
+ event.preventDefault()
+ scrollToSection(link.dataset.scroll)
+})
+const initialSection=location.hash.slice(1)
+if(location.href.includes('#'))history.replaceState(null,'',location.href.split('#')[0])
+function loadMenu(refresh){
+ const data=document.createElement('script')
+ data.src='menu-data.js'+(refresh?'?minute='+Math.floor(Date.now()/60000):'')
+ data.onerror=()=>{
+  if(refresh)return loadMenu(false)
+  document.getElementById('grid').textContent='Menu unavailable. Please refresh the page.'
+ }
+ data.onload=()=>{
+  const app=document.createElement('script')
+  app.src='menu.js?v=8'
+  app.onload=()=>{if(['home','menu','contact'].includes(initialSection))scrollToSection(initialSection)}
+  document.body.append(app)
+ }
+ document.body.append(data)
+}
+loadMenu(location.protocol!=='file:')
+</script></body></html>
