@@ -11,20 +11,30 @@ const variants=items.map((row,i)=>{
  })
 })
 function sizePicker(container,i,priceLabel,buy){
- let selected=i
- buy.onclick=()=>purchase(selected,true)
- container.querySelector('.basket').onclick=()=>purchase(selected,false)
- if(!pizza(items[i]))return
- const select=document.createElement('select')
- select.className='pizza-size'
- select.setAttribute('aria-label',items[i][0]+' pizza size')
- variants[i].forEach((id,j)=>{
-  const option=document.createElement('option')
-  option.textContent=sizes[j]+' — '+money(lines[id][1])
-  select.append(option)
- })
- select.onchange=()=>{selected=variants[i][select.selectedIndex];priceLabel.textContent=money(lines[selected][1])}
- container.before(select)
+ const prices=variants[i].map(id=>lines[id][1])
+ if(new Set(prices).size>1)priceLabel.textContent='From '+money(Math.min(...prices))
+ buy.onclick=()=>choose(true)
+ container.querySelector('.basket').onclick=()=>choose(false)
+ function choose(now){
+  if(!pizza(items[i]))return purchase(i,now)
+  const dialog=byId('sizes'),options=byId('options')
+  byId('pizzaName').textContent=items[i][0]
+  byId('sizeAction').textContent=now?'Choose a size to check out.':'Choose a size to add to your cart.'
+  options.replaceChildren()
+  variants[i].forEach((id,j)=>{
+   const button=document.createElement('button')
+   const price=document.createElement('strong')
+   button.textContent=sizes[j]
+   price.textContent=money(prices[j])
+   button.append(price)
+   button.onclick=()=>{
+    dialog.close()
+    purchase(id,now)
+   }
+   options.append(button)
+  })
+  dialog.showModal()
+ }
 }
 const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 function photo(el,picture,hero=false){
@@ -102,7 +112,7 @@ function purchase(i,now){
  update()
  if(now)return showCart(true)
  const notice=byId('notice')
- notice.textContent=lines[i][0]+' added ? View Cart'
+ notice.textContent=lines[i][0]+' added · View Cart'
  notice.hidden=false
  clearTimeout(noticeTimer)
  noticeTimer=setTimeout(()=>notice.hidden=true,3000)
@@ -126,7 +136,7 @@ function showCart(checkout=false){
 
  byId('contents').innerHTML=ids.length?rows+
  '<div class="row line"><b>'+(checkout?'Subtotal':'Total')+'</b><strong>'+money(subtotal)+'</strong></div>'+
- (checkout?'':'<button class="wide" onclick="showCart(true)">Order Now ?</button><button class="wide" style="background:#fff5da" onclick="popup.close()">Keep browsing</button>'):
+ (checkout?'':'<button class="wide" onclick="showCart(true)">Order Now →</button><button class="wide" style="background:#fff5da" onclick="popup.close()">Keep browsing</button>'):
  '<p>Your cart is empty.</p><a class="btn wide" href="#menu" onclick="popup.close()">Explore Menu</a>'
  if(checkout)setupCheckout(ids,subtotal)
  if(!popup.open)popup.showModal()
@@ -155,7 +165,7 @@ function setupCheckout(ids,subtotal){
   customer.setCustomValidity(customer.value.trim()?'':'Enter your name.')
   address.setCustomValidity(delivery()&&!address.value.trim()?'Enter your delivery address.':'')
   if(!form.reportValidity())return
-  const message=['Hi Crunch N Cheese! I?d like to order:',...ids.map(i=>cart[i]+' ? '+lines[i][0]+' ? '+money(cart[i]*lines[i][1])),
+  const message=['Hi Crunch N Cheese! I’d like to order:',...ids.map(i=>cart[i]+' × '+lines[i][0]+' — '+money(cart[i]*lines[i][1])),
    '', 'Order type: '+method.value,'Subtotal: '+money(subtotal),
    ...(delivery()?['Delivery fee: '+money(50)]:[]),'Total: '+total(),
    '', 'Name: '+customer.value.trim(),'Phone: '+number,

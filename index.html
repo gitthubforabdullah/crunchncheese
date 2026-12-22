@@ -68,10 +68,16 @@ article,.line,.copy{overflow-wrap:anywhere;min-width:0}.qty{flex-shrink:0}.detai
 <button type="submit" class="wide green">Continue to WhatsApp ↗</button>
 <button type="button" class="wide" onclick="showCart()">Edit Cart</button>
 </form></dialog>
+<dialog id="sizes" aria-labelledby="pizzaName" aria-describedby="sizeAction">
+<div class="row"><h2 id="pizzaName"></h2><button class="close" aria-label="Close" onclick="this.closest('dialog').close()">×</button></div>
+<p id="sizeAction"></p><div id="options"></div>
+</dialog>
 <button id="notice" hidden onclick="showCart()" aria-live="polite"></button>
 <style>
-.pizza-size{width:100%;max-width:290px;padding:11px 6px;border:2px solid var(--gold);border-radius:12px;background:#fff9eb;color:var(--blue);font:700 14px 'DM Sans',Arial,sans-serif;margin-bottom:14px}
-@media(max-width:680px){.details .pizza-size{font-size:12px;padding:9px 1px}.details:has(.pizza-size){padding:12px 6px}}
+#pizzaName{overflow-wrap:anywhere}#sizes .close{flex-shrink:0}
+#options{display:grid;gap:10px}
+#options button{justify-content:space-between;background:#fff9eb;border:1px solid #f3d897;border-radius:14px;padding:15px 18px}
+#options button:hover,#options button:focus-visible{background:var(--gold)}
 [hidden]{display:none!important}.actions{flex-wrap:wrap;gap:12px}.actions .basket{background:transparent;border:2px solid var(--gold);color:white}
 .purchase{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.purchase button{flex:1 0 auto;padding:11px 8px}.purchase .basket,#notice{background:var(--blue);color:white}
 #notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;z-index:5;box-shadow:0 4px 24px #00143344;border:2px solid var(--gold)}
@@ -80,4 +86,4 @@ article,.line,.copy{overflow-wrap:anywhere;min-width:0}.qty{flex-shrink:0}.detai
 #checkout p{font-size:14px}dialog{max-height:92dvh;overscroll-behavior:contain}
 @media(max-width:680px){dialog{padding:18px}.purchase button{width:100%}.actions button{padding:12px 15px}}
 </style>
-<script src="menu-data.js"></script><script src="menu.js?v=4"></script></body></html>
+<script src="menu-data.js"></script><script src="menu.js?v=5"></script></body></html>
