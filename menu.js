@@ -136,7 +136,7 @@ function showCart(checkout=false){
 
  byId('contents').innerHTML=ids.length?rows+
  '<div class="row line"><b>'+(checkout?'Subtotal':'Total')+'</b><strong>'+money(subtotal)+'</strong></div>'+
- (checkout?'':'<button class="wide" onclick="showCart(true)">Order Now →</button><button class="wide" style="background:#fff5da" onclick="popup.close()">Keep browsing</button>'):
+ (checkout?'':'<button class="wide" onclick="showCart(true)">Order Now →</button><button class="wide" style="background:#fff5da" onclick="popup.close()">Add More</button>'):
  '<p>Your cart is empty.</p><a class="btn wide" href="#menu" onclick="popup.close()">Explore Menu</a>'
  if(checkout)setupCheckout(ids,subtotal)
  if(!popup.open)popup.showModal()
