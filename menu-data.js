@@ -1,20 +1,20 @@
 window.restaurantMenu = [
   [
-    "Crunch Burger",
-    549,
-    "Burgers",
-    "Crispy chicken, lettuce, cheddar and mayo.",
-    1,
-    "item1",
-    true
-  ],
-  [
     "Double Crunch",
     1000,
     "Burgers",
     "Double crispy chicken, cheddar and house sauce.",
     0,
     "item0",
+    true
+  ],
+  [
+    "Crunch Burger",
+    549,
+    "Burgers",
+    "Crispy chicken, lettuce, cheddar and mayo.",
+    1,
+    "item1",
     true
   ],
   [
