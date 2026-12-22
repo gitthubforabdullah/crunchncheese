@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crunch N Cheese | Menu & Orders</title>
+<link rel="icon" href="logo.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=DM+Sans:wght@400;600;700;800&display=swap');
+*{box-sizing:border-box}html{scroll-behavior:smooth;--blue:#032568;--gold:#ffc421;--cream:#fff7e7}
+body{margin:0;background:#fffbf3;color:var(--blue);font:16px 'DM Sans',Arial,sans-serif}
+header,footer{background:var(--blue);color:white}
+nav,.row,.hero,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav,.hero,main{width:min(88%,1180px);margin:auto}
+nav{height:92px;border-bottom:1px solid #ffffff30}
+nav img{display:block;width:105px;height:85px;object-fit:cover}
+a,button{color:inherit;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
+button,.btn{border:0;background:var(--gold);color:#06255f;padding:14px 24px;border-radius:30px;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+button:hover,.btn:hover{filter:brightness(.94);transform:translateY(-1px)}
+.links{display:flex;gap:38px}.links a:hover,.links a:first-child,em{color:var(--gold)}
+nav button{padding:11px 18px}#count{background:var(--blue);color:white;border-radius:50%;padding:3px;min-width:24px;font-size:14px}
+.hero{position:relative;padding:58px 0 68px;min-height:min(44vw,565px)}
+.copy{z-index:1}.photo{background:url(food.png) var(--x,0%) var(--y,0%) / 301% 201%;aspect-ratio:1}
+.feature{position:absolute;width:54%;height:100%;right:0;background-size:301% 201%;mask-image:linear-gradient(90deg,transparent,#000 13%,#000 88%,transparent),linear-gradient(transparent,#000 7%,#000 89%,transparent);mask-composite:intersect}
+h1,h2{font:italic 900 clamp(68px,7.9vw,111px)/.9 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.025em;margin:0;color:var(--cream)}
+h1{transform:rotate(-3deg);text-shadow:0 5px #001648;margin-bottom:30px}
+.copy p{font-size:18px;line-height:1.5;max-width:390px;margin:0 0 24px}
+.actions{justify-content:flex-start;gap:26px}.actions a:last-child{border-bottom:2px solid var(--gold);padding:6px 0}
+.price{position:absolute;right:0;bottom:12%;background:var(--gold);color:var(--blue);font:italic 900 32px 'Barlow Condensed',Impact,sans-serif;transform:rotate(9deg);padding:30px 19px;border-radius:50%;outline:2px dashed var(--blue);outline-offset:-6px}
+main{padding:46px 0 75px}h2{color:var(--blue);font-size:52px}
+#filters{display:flex;gap:9px;overflow:auto;padding:3px 0}#filters button{padding:10px 19px;border:1px solid #dedbd4;background:white;font-size:15px}
+#filters .selected,#filters button:hover{background:var(--blue);color:white}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:28px}
+article{background:white;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px #4025000d;border:1px solid #ede6d9}
+article .photo{aspect-ratio:1.22;background-size:301% 245%}
+.details{padding:18px}h3{margin:0;font-size:21px}.details p{font-size:14px;color:#596176;min-height:44px;line-height:1.5}
+.details button{padding:11px 16px;font-size:14px}
+footer{padding:28px 6%}
+dialog{border:none;border-radius:22px;padding:28px;width:min(440px,94%);color:var(--blue)}
+dialog::backdrop{background:#001433aa}dialog h2{font-size:36px}.close,.qty button{padding:0;width:34px;height:34px;font-size:22px}
+.line{padding:17px 0;border-bottom:1px solid #ddd}.qty{gap:9px}.wide{width:100%;margin-top:18px}.green{background:#107648;color:white}
+#url{overflow-wrap:anywhere;text-decoration:underline;font-size:14px}
+@media(max-width:1050px){#grid{grid-template-columns:repeat(3,1fr)}main>.row{display:block}#filters{margin-top:18px}.copy p{max-width:340px}}
+@media(max-width:800px){#grid{grid-template-columns:repeat(2,1fr)}.links{gap:15px}.hero{padding:35px 0}.copy p{max-width:280px}.feature{height:auto}.price{font-size:24px;padding:22px 12px}}
+@media(max-width:680px){.links{display:none}nav{height:76px}nav img{width:86px;height:70px}.hero{display:flex;flex-direction:column;text-align:center;padding:30px 0 0;gap:0}.feature{position:relative;width:min(100%,360px)}.price{bottom:6%}h1{font-size:clamp(56px,14.8vw,78px);margin-bottom:20px}.copy p{max-width:345px;font-size:16px;margin-bottom:16px}.actions{justify-content:center}.copy{width:100%}main{padding-top:30px}#grid{gap:10px;margin-top:18px}.details{padding:12px}.details .row{flex-direction:column;align-items:stretch;gap:10px}.details p{min-height:65px;font-size:13px}h3{font-size:17px;min-height:44px}footer{flex-direction:column}h2{font-size:42px}}
+@media(max-width:370px){#grid{grid-template-columns:1fr}.actions{gap:14px}}
+</style></head>
+<body><header id="home">
+<nav><a href="#home"><img src="logo.png" alt="Crunch N Cheese"></a>
+<div class="links"><a href="#home">Home</a><a href="#menu">Our Menu</a><a href="#contact">Contact Us</a></div>
+<button onclick="showCart()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h3l3 13h11l3-9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>My Cart <span id="count" aria-live="polite">0</span></button></nav>
+<section class="hero"><div class="copy"><h1>Double the<br><em>Crunch!</em></h1>
+<p>Two crispy chicken fillets, melted cheddar and our signature sauce in a toasted bun.</p>
+<div class="actions"><button onclick="add(0)">Buy Now <span aria-hidden="true">→</span></button><a href="#menu">Explore Menu</a></div></div>
+<div class="photo feature" role="img" aria-label="Double Crunch burger"></div><strong class="price">Rs. 799</strong></section></header>
+<main id="menu"><div class="row"><h2>Our Menu</h2><div id="filters"></div></div><div id="grid"></div></main>
+<footer id="contact"><strong>Crunch N Cheese</strong><a href="https://wa.me/923064041346">WhatsApp &nbsp; +92 306 4041346</a></footer>
+<dialog id="popup" aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button class="close" aria-label="Close" onclick="popup.close()">×</button></div><div id="contents"></div></dialog>
+<script src="menu.js"></script></body></html>
