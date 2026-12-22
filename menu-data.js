@@ -52,5 +52,19 @@ window.restaurantMenu = [
     5,
     "item5",
     true
+  ],
+  [
+    "Deep Dish Pizza",
+    475,
+    "Pizza",
+    "",
+    1,
+    "8640a5b5-82ce-4cf5-8a1b-9e55733f4dac",
+    true,
+    [
+      975,
+      1475,
+      1975
+    ]
   ]
 ];
