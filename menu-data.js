@@ -66,5 +66,19 @@ window.restaurantMenu = [
       1475,
       1975
     ]
+  ],
+  [
+    "Cheese Special",
+    1000,
+    "Pizza",
+    "Our hot selling flavour!",
+    5,
+    "c4070bf5-b681-4fea-843e-56240d5325f2",
+    true,
+    [
+      2000,
+      3000,
+      4000
+    ]
   ]
 ];
