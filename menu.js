@@ -1,11 +1,12 @@
 const items=window.restaurantMenu.filter(row=>row[6])
 const sizes=['Small','Medium','Large','X-Large']
+const pizzaSizes=row=>row[7]?.length===1?sizes.slice(1,3):row[7]?.length===2?sizes.slice(0,3):sizes
 const pizza=row=>/^pizzas?$/i.test(row[2].trim())
 const lines=items.slice()
 const variants=items.map((row,i)=>{
  if(!pizza(row))return [i]
- return sizes.map((size,j)=>{
-  const line=[row[0]+' ('+size+')',j?row[7]?.[j-1]??row[1]:row[1],,,,row[5]+':'+j]
+ return pizzaSizes(row).map((size,j)=>{
+  const line=[row[0]+' ('+size+')',j?row[7]?.[j-1]??row[1]:row[1],,,,row[5]+':'+sizes.indexOf(size)]
   if(j===0){lines[i]=line;return i}
   return lines.push(line)-1
  })
@@ -24,7 +25,7 @@ function sizePicker(container,i,priceLabel,buy){
   variants[i].forEach((id,j)=>{
    const button=document.createElement('button')
    const price=document.createElement('strong')
-   button.textContent=sizes[j]
+   button.textContent=pizzaSizes(items[i])[j]
    price.textContent=money(prices[j])
    button.append(price)
    button.onclick=()=>{
