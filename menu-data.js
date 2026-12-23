@@ -1,20 +1,20 @@
 window.restaurantMenu = [
   [
-    "The Thunder",
-    600,
-    "Burgers",
-    "",
-    0,
-    "cnc-the-thunder",
-    true
-  ],
-  [
     "Crunch N Cheese Burger",
     450,
     "Burgers",
     "Our signature burger",
     0,
     "cnc-crunch-n-cheese-burger",
+    true
+  ],
+  [
+    "The Thunder",
+    600,
+    "Burgers",
+    "",
+    0,
+    "cnc-the-thunder",
     true
   ],
   [
